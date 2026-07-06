@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>STRK — Sports & Gear</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">STR<span>K</span></a>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#promo">Deals</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="cart-btn" onclick="toggleCart()" title="Cart">
+      🛒
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <button class="close-mobile" onclick="toggleMobileMenu()">✕</button>
+  <a href="#hero" onclick="toggleMobileMenu()">Home</a>
+  <a href="#categories" onclick="toggleMobileMenu()">Categories</a>
+  <a href="#products" onclick="toggleMobileMenu()">Products</a>
+  <a href="#promo" onclick="toggleMobileMenu()">Deals</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">New Season 2025 Collection</div>
+    <h1 class="hero-title">
+      BUILT TO<br>
+      <span class="line2">PERFORM.</span><br>
+      <span class="outline">MADE TO</span><br>
+      WIN.
+    </h1>
+    <p class="hero-sub">Premium sports gear for athletes who refuse to settle. From track to trail — gear that matches your ambition.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+      <button class="btn-ghost" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Explore Categories</button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">500+</span>
+      <span class="stat-label">Products</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">50K+</span>
+      <span class="stat-label">Athletes</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">4.9★</span>
+      <span class="stat-label">Rating</span>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="ticker-inner"></div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <p class="section-label">Browse by Sport</p>
+  <h2 class="section-title">FIND YOUR<br>CATEGORY</h2>
+  <div class="categories-grid">
+    <div class="cat-card" onclick="filterProducts('running')">
+      <div class="cat-bg"></div>
+      <div class="cat-emoji">🏃</div>
+      <div class="cat-overlay"></div>
+      <div class="cat-arrow">↗</div>
+      <div class="cat-content">
+        <span class="cat-name">Running</span>
+        <span class="cat-count">24 PRODUCTS</span>
+      </div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('football')">
+      <div class="cat-bg"></div>
+      <div class="cat-emoji">⚽</div>
+      <div class="cat-overlay"></div>
+      <div class="cat-arrow">↗</div>
+      <div class="cat-content">
+        <span class="cat-name">Football</span>
+        <span class="cat-count">18 PRODUCTS</span>
+      </div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('fitness')">
+      <div class="cat-bg"></div>
+      <div class="cat-emoji">🏋️</div>
+      <div class="cat-overlay"></div>
+      <div class="cat-arrow">↗</div>
+      <div class="cat-content">
+        <span class="cat-name">Fitness</span>
+        <span class="cat-count">31 PRODUCTS</span>
+      </div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('basketball')">
+      <div class="cat-bg"></div>
+      <div class="cat-emoji">🏀</div>
+      <div class="cat-overlay"></div>
+      <div class="cat-arrow">↗</div>
+      <div class="cat-content">
+        <span class="cat-name">Basketball</span>
+        <span class="cat-count">15 PRODUCTS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <p class="section-label">Curated Picks</p>
+  <h2 class="section-title">ALL PRODUCTS</h2>
+  <div class="filter-bar" id="filter-bar">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+    <button class="filter-btn" onclick="filterProducts('running', this)">Running</button>
+    <button class="filter-btn" onclick="filterProducts('football', this)">Football</button>
+    <button class="filter-btn" onclick="filterProducts('fitness', this)">Fitness</button>
+    <button class="filter-btn" onclick="filterProducts('basketball', this)">Basketball</button>
+  </div>
+  <div class="products-grid" id="products-grid"></div>
+</section>
+
+<!-- PROMO BANNER -->
+<section id="promo">
+  <div class="promo-content">
+    <p class="promo-title">SEASON END<br>SALE — UP TO 40% OFF</p>
+    <p class="promo-sub">Limited time offer on select products. No minimum order.</p>
+  </div>
+  <div class="promo-code" onclick="copyPromo(this)">
+    <small>USE CODE</small>
+    STRK40
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">STR<span>K</span></div>
+      <p class="footer-desc">Premium sports gear built for performance. Every product engineered to help you push further, train harder, and compete at your best.</p>
+    </div>
+    <div>
+      <p class="footer-col-title">Shop</p>
+      <ul class="footer-links">
+        <li><a href="#products">All Products</a></li>
+        <li><a href="#categories">Running</a></li>
+        <li><a href="#categories">Football</a></li>
+        <li><a href="#categories">Fitness</a></li>
+        <li><a href="#categories">Basketball</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Support</p>
+      <ul class="footer-links">
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Company</p>
+      <ul class="footer-links">
+        <li><a href="#">About STRK</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 <span>STRK Sports</span>. All rights reserved.</p>
+    <p>Built with <span>HTML · CSS · JS</span> — No frameworks</p>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div id="cart-overlay" onclick="toggleCart()"></div>
+<div id="cart-sidebar">
+  <div class="cart-header">
+    <div>
+      <h2>YOUR BAG</h2>
+      <span id="cart-item-count">0 items</span>
+    </div>
+    <button class="close-cart" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-list"></div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-price" id="cart-total">₹0</span>
+    </div>
+    <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div id="checkout-modal">
+  <div class="modal-box">
+    <button onclick="closeCheckout()" style="position:absolute;top:1.2rem;right:1.2rem;background:none;border:none;color:var(--light);font-size:1.3rem;cursor:none;">✕</button>
+    <h2 class="modal-title">CHECKOUT</h2>
+    <p class="modal-sub">Fill in your details to complete your order.</p>
+
+    <p class="form-section-title">Delivery Address</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" id="f-fname" placeholder="Rahul" />
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" id="f-lname" placeholder="Sharma" />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Address</label>
+        <input type="text" id="f-addr" placeholder="123 MG Road" />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>City</label>
+        <input type="text" id="f-city" placeholder="Hyderabad" />
+      </div>
+      <div class="form-group">
+        <label>Pin Code</label>
+        <input type="text" id="f-pin" placeholder="500001" />
+      </div>
+    </div>
+
+    <p class="form-section-title">Contact</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="f-email" placeholder="rahul@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="text" id="f-phone" placeholder="9876543210" />
+      </div>
+    </div>
+
+    <div class="modal-order-summary" id="order-summary"></div>
+
+    <button class="place-order-btn" onclick="placeOrder()">Place Order — Pay on Delivery</button>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div id="success-modal">
+  <div class="success-box">
+    <span class="success-icon">🎉</span>
+    <h2 class="success-title">ORDER PLACED!</h2>
+    <p class="success-sub">Your gear is on its way. Get ready to train.</p>
+    <div class="order-id" id="order-id-display">ORDER #STRK-00000</div>
+    <button class="btn-primary" onclick="closeSuccess()">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- WISHLIST FAB -->
+<div class="wishlist-bar">
+  <button class="wishlist-fab" onclick="showToast('💛 Wishlist','Your saved items appear here!')">
+    🤍
+    <span class="wishlist-count-badge" id="wishlist-count">0</span>
+  </button>
+</div>
+
+<!-- TOAST -->
+<div id="toast">
+  <strong id="toast-title">Added!</strong>
+  <span id="toast-msg">Item added to bag</span>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
